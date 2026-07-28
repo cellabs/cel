@@ -1,0 +1,279 @@
+@import "tailwindcss";
+
+/* stylelint-disable at-rule-no-unknown */
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --bg-primary: #0a0e1a;
+  --bg-secondary: #111827;
+  --bg-tertiary: #1e293b;
+  --bg-glass: rgba(17, 24, 39, 0.7);
+  --accent-primary: #00f0ff;
+  --accent-secondary: #8b5cf6;
+  --accent-tertiary: #10b981;
+  --accent-warning: #f59e0b;
+  --accent-danger: #ef4444;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #475569;
+  --text-accent: #00f0ff;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+  --space-4xl: 96px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  --font-heading: var(--font-space-grotesk);
+  --font-body: var(--font-inter);
+  --font-mono: var(--font-jetbrains-mono);
+
+  --shadow-level-1: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-level-2: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-level-3: 0 8px 32px rgba(0, 0, 0, 0.5);
+  --shadow-glow: 0 0 20px rgba(0, 240, 255, 0.2);
+
+  --grid-columns-desktop: 12;
+  --grid-gutter-desktop: 24px;
+  --grid-margin-desktop: 80px;
+  --grid-columns-laptop: 12;
+  --grid-gutter-laptop: 20px;
+  --grid-margin-laptop: 48px;
+  --grid-columns-tablet: 8;
+  --grid-gutter-tablet: 16px;
+  --grid-margin-tablet: 32px;
+  --grid-columns-mobile: 4;
+  --grid-gutter-mobile: 16px;
+  --grid-margin-mobile: 16px;
+  --premium-gold: #fbbf24;
+  --premium-orange: #f59e0b;
+  --success: #22c55e;
+  --info: #3b82f6;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--bg-primary);
+  --color-secondary: var(--bg-secondary);
+  --color-tertiary: var(--bg-tertiary);
+  --color-glass: var(--bg-glass);
+  --color-accent-primary: var(--accent-primary);
+  --color-accent-secondary: var(--accent-secondary);
+  --color-accent-tertiary: var(--accent-tertiary);
+  --color-accent-warning: var(--accent-warning);
+  --color-accent-danger: var(--accent-danger);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-text-accent: var(--text-accent);
+  --font-heading: var(--font-heading);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+  --space-xs: var(--space-xs);
+  --space-sm: var(--space-sm);
+  --space-md: var(--space-md);
+  --space-lg: var(--space-lg);
+  --space-xl: var(--space-xl);
+  --space-2xl: var(--space-2xl);
+  --space-3xl: var(--space-3xl);
+  --space-4xl: var(--space-4xl);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --radius-full: var(--radius-full);
+  --primary-gold: var(--premium-gold);
+  --primary-orange: var(--premium-orange);
+  --success: var(--success);
+  --info: var(--info);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+@layer base {
+  html {
+    min-height: 100%;
+  }
+
+  body {
+    min-height: 100%;
+    margin: 0;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-body), Arial, Helvetica, sans-serif;
+  }
+}
+
+@layer utilities {
+  .text-display {
+    font-family: var(--font-heading), Arial, Helvetica, sans-serif;
+    font-weight: 700;
+    font-size: 40px;
+    line-height: 1.1;
+  }
+
+  @media (min-width: 768px) {
+    .text-display {
+      font-size: 72px;
+    }
+  }
+
+  .text-h1 {
+    font-family: var(--font-heading), Arial, Helvetica, sans-serif;
+    font-weight: 700;
+    font-size: 32px;
+    line-height: 1.2;
+  }
+
+  @media (min-width: 768px) {
+    .text-h1 {
+      font-size: 48px;
+    }
+  }
+
+  .text-h2 {
+    font-family: var(--font-heading), Arial, Helvetica, sans-serif;
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 1.25;
+  }
+
+  @media (min-width: 768px) {
+    .text-h2 {
+      font-size: 36px;
+    }
+  }
+
+  .text-h3 {
+    font-family: var(--font-body), Arial, Helvetica, sans-serif;
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 1.3;
+  }
+
+  @media (min-width: 768px) {
+    .text-h3 {
+      font-size: 24px;
+    }
+  }
+
+  .text-h4 {
+    font-family: var(--font-body), Arial, Helvetica, sans-serif;
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 1.4;
+  }
+
+  @media (min-width: 768px) {
+    .text-h4 {
+      font-size: 20px;
+    }
+  }
+
+  .text-body-lg {
+    font-family: var(--font-body), Arial, Helvetica, sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  @media (min-width: 768px) {
+    .text-body-lg {
+      font-size: 18px;
+    }
+  }
+
+  .text-body {
+    font-family: var(--font-body), Arial, Helvetica, sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  @media (min-width: 768px) {
+    .text-body {
+      font-size: 16px;
+    }
+  }
+
+  .text-caption {
+    font-family: var(--font-body), Arial, Helvetica, sans-serif;
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  @media (min-width: 768px) {
+    .text-caption {
+      font-size: 14px;
+    }
+  }
+
+  .text-code {
+    font-family: var(--font-mono), monospace;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  @media (min-width: 768px) {
+    .text-code {
+      font-size: 14px;
+    }
+  }
+
+  .text-badge {
+    font-family: var(--font-body), Arial, Helvetica, sans-serif;
+    font-weight: 700;
+    font-size: 10px;
+    line-height: 1;
+  }
+
+  @media (min-width: 768px) {
+    .text-badge {
+      font-size: 12px;
+    }
+  }
+
+  .bg-cyber-glow {
+    background: linear-gradient(
+      135deg,
+      var(--accent-primary),
+      var(--accent-secondary)
+    );
+  }
+
+  .bg-premium-aura {
+    background: linear-gradient(
+      135deg,
+      var(--premium-gold),
+      var(--premium-orange)
+    );
+  }
+
+  .cyber-glow {
+    box-shadow: 0 0 20px rgba(0, 245, 255, 0.35);
+  }
+
+  .premium-glow {
+    box-shadow: 0 0 24px rgba(255, 184, 0, 0.35);
+  }
+
+  .hover-cyber-glow:hover {
+  box-shadow: 0 0 20px rgba(0,240,255,.35);
+}
+}
